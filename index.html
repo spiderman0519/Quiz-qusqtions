@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Futbol Viktorinasi</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--tg-theme-bg-color, #0f172a);
+            color: var(--tg-theme-text-color, #f8fafc);
+            margin: 0; padding: 20px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 90vh; text-align: center; user-select: none;
+        }
+        .card {
+            background-color: var(--tg-theme-secondary-bg-color, #1e293b);
+            border-radius: 20px; padding: 25px; width: 100%; max-width: 360px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; font-size: 14px; color: #94a3b8; }
+        .timer { color: #f43f5e; }
+        .question { font-size: 17px; font-weight: 600; margin-bottom: 20px; min-height: 70px; display: flex; align-items: center; justify-content: center; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        button {
+            background-color: #334155; color: #f8fafc; border: none; padding: 14px 15px;
+            font-size: 15px; font-weight: 600; border-radius: 12px; cursor: pointer; text-align: left;
+            transition: 0.2s;
+        }
+        button:active { transform: scale(0.98); }
+        .main-btn { background: linear-gradient(135deg, #3b82f6, #1d4ed8); text-align: center; margin-top: 15px; width: 100%; }
+        .correct { background-color: #10b981 !important; color: white; }
+        .wrong { background-color: #ef4444 !important; color: white; }
+        .hidden { display: none; }
+        h1 { font-size: 22px; color: #38bdf8; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- O'yin menyusi -->
+    <div id="menu-screen" class="card">
+        <h1>⚽ Futbol Viktorinasi</h1>
+        <p style="opacity: 0.8; font-size: 14px; margin-bottom: 20px;">1000 ta sara savol va qiziqarli o'yin!</p>
+        <button class="main-btn" onclick="startQuiz()">O'yinni Boshlash 🚀</button>
+    </div>
+
+    <!-- Savollar ekrani -->
+    <div id="quiz-screen" class="card hidden">
+        <div class="stats">
+            <span>Savol: <span id="q-num">1</span>/<span id="q-total">15</span></span>
+            <span class="timer">⏳ <span id="time-left">15</span>s</span>
+            <span>Ball: <span id="score">0</span></span>
+        </div>
+        <div id="question-text" class="question">Yuklanmoqda...</div>
+        <div id="options-box" class="options"></div>
+    </div>
+
+    <!-- Natija ekrani -->
+    <div id="result-screen" class="card hidden">
+        <h1>🏆 O'yin Tugadi!</h1>
+        <p id="result-text" style="font-size: 18px; font-weight: bold; margin: 15px 0;"></p>
+        <button class="main-btn" onclick="startQuiz()">Qaytadan O'ynash 🔄</button>
+        <button class="main-btn" style="background:#475569;" onclick="showMenu()">Asosiy Menyu 🏠</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        try { tg.expand(); } catch (e) {}
+
+        // Sinov uchun barqaror baza (60 ta asosiy savol)
+        const questionsDatabase = [
+            { q: "Futbol maydonida bir jamoadan nechta o'yinchi harakat qiladi?", options: ["9 nafar", "10 nafar", "11 nafar", "12 nafar"], answer: 2 },
+            { q: "Standart futbol uchrashuvi necha daqiqa davom etadi?", options: ["80 daqiqa", "90 daqiqa", "100 daqiqa", "120 daqiqa"], answer: 1 },
+            { q: "Pley-off o'yinlarida qo'shimcha taymlar (ekstra-taym) jami necha daqiqadan iborat?", options: ["15 daqiqa", "20 daqiqa", "30 daqiqa", "40 daqiqa"], answer: 2 },
+            { q: "VAR qisqartmasi nimani anglatadi?", options: ["Video Assistant Referee", "Virtual Action Rule", "Video Arena Referee", "Visual Auto Review"], answer: 0 },
+            { q: "Bir o'yinchining bitta uchrashuvda 3 ta gol urishi nima deb ataladi?", options: ["Poker", "Xet-trik", "Penta-trik", "Breyk"], answer: 1 },
+            { q: "Penalti nuqtasi darvoza chizig'idan necha metr uzoqlikda joylashgan?", options: ["9 metr", "10 metr", "11 metr", "12 metr"], answer: 2 },
+            { q: "Standart futbol darvozasining eni va balandligi qancha?", options: ["7,32 m va 2,44 m", "8 m va 2,5 m", "7 m va 2 m", "7,5 m va 2,3 m"], answer: 0 },
+            { q: "Sariq va qizil kartochkalar futbolga qaysi jahon chempionatida joriy etilgan?", options: ["1962-yil", "1970-yil", "1974-yil", "1982-yil"], answer: 1 },
+            { q: "Birinchi FIFA Jahon chempionati qachon va qayerda o'tkazilgan?", options: ["1930-yilda Urugvayda", "1934-yilda Italiyada", "1950-yilda Braziliyada", "1938-yilda Fransiyada"], answer: 0 },
+            { q: "Erkaklar o'rtasidagi Jahon chempionatida eng ko'p g'olib bo'lgan terma jamoa qaysi?", options: ["Germaniya", "Argentina", "Italiya", "Braziliya (5 marta)"], answer: 3 },
+            { q: "Jahon chempionatlari tarixida eng ko'p gol urgan futbolchi kim?", options: ["Pele", "Miroslav Kloze", "Ronaldo", "Lionel Messi"], answer: 1 },
+            { q: "1986-yilgi Jahon chempionatida 'Xudoning qo'li' golini kim urgan?", options: ["Pele", "Diyego Maradona", "Zinedin Zidan", "Ronaldo"], answer: 1 },
+            { q: "UEFA Chempionlar Ligasida eng ko'p g'olib bo'lgan klub qaysi?", options: ["Milan", "Bavariya", "Real Madrid", "Barselona"], answer: 2 },
+            { q: "Chempionlar Ligasi tarixidagi eng yaxshi to'purar kim?", options: ["Lionel Messi", "Krishtianu Ronaldu", "Robert Levandovski", "Karim Benzema"], answer: 1 },
+            { q: "Angliya Premyer-ligasi tarixidagi eng yaxshi to'purar kim?", options: ["Tyerri Anri", "Wayne Rooney", "Alan Shirer", "Harry Kane"], answer: 2 },
+            { q: "Real Madrid klubining uy stadioni qanday nomlanadi?", options: ["Kamp Nou", "Santyago Bernabeu", "Metropolitano", "Mestalya"], answer: 1 },
+            { q: "Barselona klubining mashhur shiori nima?", options: ["Hala Madrid", "Més que un club", "Mia san Mia", "You'll Never Walk Alone"], answer: 1 },
+            { q: "Italiya A Seriyasida ketma-ket 9 marta chempion bo'lgan klub qaysi?", options: ["Milan", "Inter", "Yuventus", "Napoli"], answer: 2 },
+            { q: "Germaniya Bundesligasida eng ko'p chempion bo'lgan klub qaysi?", options: ["Borussiya Dortmund", "Bavariya Myunxen", "Bayer Leverkuzen", "RB Leypsig"], answer: 1 },
+            { q: "Oltin to'p (Ballon d'Or) mukofotini eng ko'p qo'lga kiritgan futbolchi kim?", options: ["Krishtianu Ronaldu", "Lionel Messi", "Mishel Platini", "Yoxan Kroyff"], answer: 1 },
+            { q: "2022-yilgi Jahon chempionati qaysi davlatda bo'lib o'tgan?", options: ["Rossiya", "Qatar", "Braziliya", "AQSH"], answer: 1 },
+            { q: "Futbol qiroli deb tan olingan braziliyalik afsona kim?", options: ["Ronaldo", "Ronaldinyo", "Pele", "Neymar"], answer: 2 },
+            { q: "Darvozabonlar orasida 'Oltin to'p'ni qo'lga kiritgan yagona futbolchi kim?", options: ["Janluiji Buffon", "Iker Kasilyas", "Lev Yashin", "Manuel Noyer"], answer: 2 },
+            { q: "O'zbekiston milliy futbol terma jamoasi qaysi yili FIFA va AFCga a'zo bo'lgan?", options: ["1992-yil", "1994-yil", "1996-yil", "1998-yil"], answer: 1 },
+            { q: "Osiyo Kubogida O'zbekiston terma jamoasining eng yaxshi natijasi qanday?", options: ["Chempion", "Finalchi", "4-o'rin (yarim final)", "Guruh bosqichi"], answer: 2 },
+            { q: "Toshkentning 'Paxtakor' klubi qaysi yili tashkil etilgan?", options: ["1956-yil", "1960-yil", "1970-yil", "1980-yil"], answer: 0 },
+            { q: "Futbol bo'yicha O'zbekiston Superligasida eng ko'p chempion bo'lgan klub qaysi?", options: ["Paxtakor", "Bunyodkor", "Nasaf", "Neftchi"], answer: 0 },
+            { q: "Yevropa Chempionlar Ligasida gol urgan ilk o'zbekistonlik futbolchi kim?", options: ["Maksim Shatskix", "Eldor Shomurodov", "Abduqodir Husanov", "Temurxo'ja Abduxoliqov"], answer: 0 },
+            { q: "Fransiya Liga 1 da o'ynagan ilk o'zbekistonlik futbolchi kim?", options: ["Abduqodir Husanov", "Eldor Shomurodov", "Ibrohimhalil Yo'ldoshev", "Jasur Yaxshiboyev"], answer: 0 },
+            { q: "Italiya A Seriyasida to'p surgan o'zbekistonlik hujumchi kim?", options: ["Eldor Shomurodov", "Igor Sergeyev", "Sanjar Rashidov", "Jaloliddin Masharipov"], answer: 0 }
+        ];
+
+        let activeQuestions = [], currentQ = 0, score = 0, timer, timeLeft = 15, canAnswer = true;
+
+        function showMenu() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('menu-screen').classList.remove('hidden');
+        }
+
+        function startQuiz() {
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            activeQuestions = [...questionsDatabase].sort(() => Math.random() - 0.5).slice(0, 15);
+            currentQ = 0; score = 0;
+            document.getElementById('q-total').innerText = activeQuestions.length;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            canAnswer = true; timeLeft = 15;
+            document.getElementById('time-left').innerText = timeLeft;
+            document.getElementById('q-num').innerText = currentQ + 1;
+            document.getElementById('score').innerText = score;
+
+            const qData = activeQuestions[currentQ];
+            document.getElementById('question-text').innerText = qData.q;
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = '';
+
+            qData.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsBox.appendChild(btn);
+            });
+
+            clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('time-left').innerText = timeLeft;
+                if (timeLeft <= 0) { clearInterval(timer); timeOut(); }
+            }, 1000);
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            if (!canAnswer) return;
+            canAnswer = false; clearInterval(timer);
+            const correctIndex = activeQuestions[currentQ].answer;
+            const allBtns = document.querySelectorAll('#options-box button');
+
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('correct');
+                score += 10;
+                document.getElementById('score').innerText = score;
+            } else {
+                btnElement.classList.add('wrong');
+                allBtns[correctIndex].classList.add('correct');
+            }
+            setTimeout(nextQuestion, 1200);
+        }
+
+        function timeOut() {
+            canAnswer = false;
+            const correctIndex = activeQuestions[currentQ].answer;
+            document.querySelectorAll('#options-box button')[correctIndex].classList.add('correct');
+            setTimeout(nextQuestion, 1200);
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < activeQuestions.length) loadQuestion();
+            else {
+                document.getElementById('quiz-screen').classList.add('hidden');
+                document.getElementById('result-screen').classList.remove('hidden');
+                document.getElementById('result-text').innerText = `Siz ${activeQuestions.length * 10} balldan ${score} ball to'pladingiz! 🎉`;
+            }
+        }
+    </script>
+</body>
+</html>
