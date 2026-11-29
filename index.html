@@ -30,6 +30,7 @@
         }
         button:active { transform: scale(0.98); }
         .main-btn { background: linear-gradient(135deg, #3b82f6, #1d4ed8); text-align: center; margin-top: 15px; width: 100%; }
+        .admin-btn { background: linear-gradient(135deg, #10b981, #059669); text-align: center; margin-top: 10px; width: 100%; display: none; }
         .correct { background-color: #10b981 !important; color: white; }
         .wrong { background-color: #ef4444 !important; color: white; }
         .hidden { display: none; }
@@ -38,12 +39,25 @@
 </head>
 <body>
 
+    <!-- Menyu -->
     <div id="menu-screen" class="card">
         <h1>⚽ Futbol Viktorinasi</h1>
         <p style="opacity: 0.8; font-size: 14px; margin-bottom: 20px;">100 ta sara savollar bazasi!</p>
         <button class="main-btn" onclick="startQuiz()">O'yinni Boshlash 🚀</button>
+        <button id="admin-btn" class="admin-btn" onclick="showAdminPanel()">📊 Statistika (Admin)</button>
     </div>
 
+    <!-- Admin Panel -->
+    <div id="admin-screen" class="card hidden">
+        <h1>🛠 Admin Panel</h1>
+        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 15px;">Botdan foydalanganlar:</p>
+        <div id="stats-content" style="background: #0f172a; padding: 12px; border-radius: 10px; font-size: 14px; text-align: left; margin-bottom: 15px; max-height: 150px; overflow-y: auto;">
+            Yuklanmoqda...
+        </div>
+        <button class="main-btn" onclick="showMenu()">🔙 Orqaga</button>
+    </div>
+
+    <!-- Savollar -->
     <div id="quiz-screen" class="card hidden">
         <div class="stats">
             <span>Savol: <span id="q-num">1</span>/<span id="q-total">15</span></span>
@@ -54,6 +68,7 @@
         <div id="options-box" class="options"></div>
     </div>
 
+    <!-- Natija -->
     <div id="result-screen" class="card hidden">
         <h1>🏆 O'yin Tugadi!</h1>
         <p id="result-text" style="font-size: 18px; font-weight: bold; margin: 15px 0;"></p>
@@ -64,6 +79,54 @@
     <script>
         const tg = window.Telegram.WebApp;
         try { tg.expand(); } catch (e) {}
+
+        // Sening ID raqaming kiritildi:
+        const ADMIN_ID = 8268887281; 
+
+        function registerVisit() {
+            try {
+                const user = tg.initDataUnsafe?.user;
+                let visitors = JSON.parse(localStorage.getItem('quiz_visitors') || '[]');
+                if (user && user.id) {
+                    if (user.id === ADMIN_ID) {
+                        document.getElementById('admin-btn').style.display = 'block';
+                    }
+                    const userInfo = {
+                        id: user.id,
+                        name: (user.first_name || '') + ' ' + (user.last_name || ''),
+                        username: user.username ? '@' + user.username : 'username yo\'q',
+                        time: new Date().toLocaleTimeString()
+                    };
+                    visitors = visitors.filter(v => v.id !== user.id);
+                    visitors.unshift(userInfo);
+                    localStorage.setItem('quiz_visitors', JSON.stringify(visitors));
+                }
+            } catch (e) {}
+        }
+
+        function showAdminPanel() {
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('admin-screen').classList.remove('hidden');
+            const visitors = JSON.parse(localStorage.getItem('quiz_visitors') || '[]');
+            const statsBox = document.getElementById('stats-content');
+            if (visitors.length === 0) {
+                statsBox.innerHTML = "Hali hech kim kirmadi.";
+            } else {
+                let html = `<b>Jami:</b> ${visitors.length} ta<br><hr style="border-color:#334155; margin:5px 0;">`;
+                visitors.forEach((v, index) => {
+                    html += `${index + 1}. <b>${v.name}</b> (${v.username})<br><span style="font-size:11px; color:#94a3b8;">${v.time}</span><br>`;
+                });
+                statsBox.innerHTML = html;
+            }
+        }
+
+        function showMenu() {
+            clearInterval(timer);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('admin-screen').classList.add('hidden');
+            document.getElementById('menu-screen').classList.remove('hidden');
+        }
 
         const questionsDatabase = [
             { q: "Futbol maydonida bir jamoadan nechta o'yinchi harakat qiladi?", options: ["9 nafar", "10 nafar", "11 nafar", "12 nafar"], answer: 2 },
@@ -170,17 +233,11 @@
 
         let activeQuestions = [], currentQ = 0, score = 0, timer, timeLeft = 15, canAnswer = true;
 
-        function showMenu() {
-            clearInterval(timer);
-            document.getElementById('result-screen').classList.add('hidden');
-            document.getElementById('quiz-screen').classList.add('hidden');
-            document.getElementById('menu-screen').classList.remove('hidden');
-        }
-
         function startQuiz() {
             clearInterval(timer);
             document.getElementById('menu-screen').classList.add('hidden');
             document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('admin-screen').classList.add('hidden');
             document.getElementById('quiz-screen').classList.remove('hidden');
 
             activeQuestions = [...questionsDatabase].sort(() => Math.random() - 0.5).slice(0, 15);
@@ -250,6 +307,10 @@
                 document.getElementById('result-text').innerText = `Siz ${activeQuestions.length * 10} balldan ${score} ball to'pladingiz! 🎉`;
             }
         }
+
+        window.onload = function() {
+            registerVisit();
+        };
     </script>
 </body>
 </html>
