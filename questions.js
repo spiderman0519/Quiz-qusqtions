@@ -1,102 +1,218 @@
+
 const questions = [
-    { question: "JCh-2022 mezboni qaysi davlat bo'lgan?", options: ["Braziliya", "Qatar", "Rossiya", "Germaniya"], answer: 1 },
-    { question: "Krishtianu Ronaldu qaysi millat vakili?", options: ["Braziliyalik", "Ispaniyalik", "Portugal", "Argentinalik"], answer: 2 },
-    { question: "Lionel Messi nechta 'Oltin to'p' yutgan (taxminiy)?", options: ["5 ta", "7 ta", "8 ta", "6 ta"], answer: 2 },
-    { question: "Jahon chempionatini eng ko'p (5 marta) yutgan terma jamoa?", options: ["Germaniya", "Italiya", "Braziliya", "Argentina"], answer: 2 },
-    { question: "2018 yilgi Jahon chempioni qaysi jamoa?", options: ["Fransiya", "Xorvatiya", "Braziliya", "Belgiya"], answer: 0 },
-    { question: "UEFA Chempionlar Ligasida eng ko'p kubok yutgan klub?", options: ["Barselona", "Bavariya", "Real Madrid", "Milan"], answer: 2 },
-    { question: "Futbol tarixida 'Futbol qiroli' deb kim aytiladi?", options: ["Maradona", "Pele", "Zidan", "Kroyff"], answer: 1 },
-    { question: "Maydonda nechta o'yinchi bo'ladi (har bir jamoadan)?", options: ["10 ta", "11 ta", "9 ta", "12 ta"], answer: 1 },
-    { question: "Standart futbol o'yini necha daqiqa davom etadi?", options: ["80 daqiqa", "90 daqiqa", "100 daqiqa", "60 daqiqa"], answer: 1 },
-    { question: "Qaysi davlat terma jamoasi 'Sariq-yashillar' deb ataladi?", options: ["Argentina", "Braziliya", "Ispaniya", "Angliya"], answer: 1 },
-    { question: "2014 yilgi JCh yarim finalida Germaniya Braziliyani nechta gol farqi bilan yutgan edi (7:...)?", options: ["1", "2", "3", "5"], answer: 0 },
-    { question: "Zinedin Zidan 2006 yilgi JCh finalida kimni boshi bilan urgan edi?", options: ["Matratsi", "Buffon", "Pirlo", "Gattuzo"], answer: 0 },
-    { question: "Kilian Mbappe qaysi davlat sharafini himoya qiladi?", options: ["Braziliya", "Fransiya", "Portugaliya", "Angliya"], answer: 1 },
-    { question: "Yer yuzidagi eng mashhur 'El Klasiko' qaysi ikki jamoa o'rtasida o'tadi?", options: ["Milan - Inter", "Real Madrid - Barselona", "Arsenal - Chelsi", "Bavariya - Borussiya"], answer: 1 },
-    { question: "Yevropa chempionati (EURO) har necha yilda bir marta o'tkaziladi?", options: ["2 yilda", "4 yilda", "3 yilda", "5 yilda"], answer: 1 },
-    { question: "Angliya Premyer-ligasining ramziy anjomida qaysi hayvon tasvirlangan?", options: ["Arslon", "Yo'lbars", "Burgut", "Bo'ri"], answer: 0 },
-    { question: "Serxio Ramos ko'proq qaysi pozitsiyada o'ynagani bilan mashhur?", options: ["Hujumchi", "Darvozabon", "Himoyachi", "Yarim himoyachi"], answer: 2 },
-    { question: "Piter Shmeyxel yoki Manuel Noyer qaysi pozitsiyada o'ynaydi?", options: ["Darvozabon", "Himoyachi", "Hujumchi", "Trener"], answer: 0 },
-    { question: "Qaysi futbolchi 'The Best' yoki 'Oltin to'p' topshirish marosimida doimiy yetakchilardan biri bo'lgan?", options: ["Erling Holand", "Lionel Messi", "Mbappe", "Neymar"], answer: 1 },
-    { question: "2022 yilgi Jahon chempionati finalida Argentina qaysi jamoani yutgan?", options: ["Fransiya", "Xorvatiya", "Braziliya", "Angliya"], answer: 0 },
-    { question: "Futbol o'yinida hakam maydonda nechta rangdagi kartochka ko'rsatishi mumkin (asosiy)?", options: ["1 ta", "2 ta", "3 ta", "4 ta"], answer: 1 },
-    { question: "Qizil kartochka olgan o'yinchi nima qiladi?", options: ["Maydonni tark etadi va jamoasi kamchilikda qoladi", "Zaxiraga o'tiradi", "10 daqiqaga chiqib ketadi", "Jarima to'laydi"], answer: 0 },
-    { question: "Penalti darvozadan qancha masofada belgilanadi?", options: ["9 metr", "11 metr", "12 metr", "10 metr"], answer: 1 },
-    { question: "Futbol maydonining shakli qanday?", options: ["Kvadrat", "Doira", "To'g'ri to'rtburchak", "Uchburchak"], answer: 2 },
-    { question: "Madridning 'Atletiko' klubi o'z uy uchrashuvlarini qaysi stadionda o'tkazadi?", options: ["San-Siro", "Vanda Metropolitano", "Enfild", "Kamp Nou"], answer: 1 },
-    { question: "Barselona klubining asosiy stadioni qanday nomlanadi?", options: ["Kamp Nou", "San-Siro", "Alyans Arena", "Old Trafford"], answer: 0 },
-    { question: "Manchester Yunayted klubining stadioni qanday nomlanadi?", options: ["Enfild", "Stamford Bridj", "Old Trafford", "Etixad"], answer: 2 },
-    { question: "Liverpul klubining uyi qaysi stadion?", options: ["Enfild", "Emirates", "Tottenxem Xotspur", "King Pauer"], answer: 0 },
-    { question: "Bavariya klubi qaysi shahar jamoasi?", options: ["Dortmund", "Myunxen", "Berlin", "Gamburg"], answer: 1 },
-    { question: "Yuventus klubi qaysi davlat sharafini himoya qiladi?", options: ["Ispaniya", "Italiya", "Angliya", "Fransiya"], answer: 1 },
-    { question: "PSJ (Pari Sen-Jermen) klubi qaysi davlatda joylashgan?", options: ["Fransiya", "Italiya", "Germaniya", "Angliya"], answer: 0 },
-    { question: "Diyor Xolmatov yoki Jaloliddin Masharipov qaysi milliy terma jamoada o'ynaydi?", options: ["O'zbekiston", "Tojikiston", "Qozog'iston", "Eron"], answer: 0 },
-    { question: "O'zbekiston milliy terma jamoasining laqabi qanday?", options: ["Oq bo'rilar", "Qizillar", "Lochinlar", "Tulporlar"], answer: 0 },
-    { question: "Asr goli muallifi, afsonaviy argentinalik futbolchi?", options: ["Maradona", "Messi", "Batistuta", "Kemppes"], answer: 0 },
-    { question: "Maykl Jordan qaysi sport turi afsonasi (futbol emas)?", options: ["Basketbol", "Tennis", "Boks", "Formula-1"], answer: 0 },
-    { question: "Futbolda 'Het-trik' nimani anglatadi?", options: ["Bir o'yinda 3 ta gol urish", "3 ta sariq kartochka", "3 ta o'yinni yutish", "3 ta almashtirish"], answer: 0 },
-    { question: "Penta-trik bitta o'yinda nechta gol urilganda aytiladi?", options: ["4 ta", "5 ta", "6 ta", "3 ta"], answer: 1 },
-    { question: "O'yindan tashqari holat futbol tilida qanday ataladi?", options: ["Aut", "Offsayd", "Foul", "Corner"], answer: 1 },
-    { question: "To'p to'liq chiziqdan chiqib ketganda darvozaga qayta kiritish uchun nima belgilanadi?", options: ["Aut", "Corner", "Jarima to'pi", "Penalti"], answer: 0 },
-    { question: "Burchak to'pi futbol tilida qanday nomlanadi?", options: ["Corner", "Offsayd", "Free kick", "Penalty"], answer: 0 },
-    { question: "Erling Holand qaysi davlat futbolchisi?", options: ["Norvegiya", "Shvetsiya", "Daniya", "Gollandiya"], answer: 0 },
-    { question: "Kevin de Bryuyne qaysi terma jamoada o'ynaydi?", options: ["Belgiya", "Niderlandiya", "Xorvatiya", "Portugaliya"], answer: 0 },
-    { question: "Luka Modrich qaysi davlat sardori?", options: ["Xorvatiya", "Serbiya", "Polsha", "Chexiya"], answer: 0 },
-    { question: "Robert Levandovski qaysi millat vakili?", options: ["Polshalik", "Ukrainalik", "Nemis", "Fransuz"], answer: 0 },
-    { question: "Garri Keyn qaysi terma jamoa hujumchisi?", options: ["Angliya", "Uels", "Shotlandiya", "Irlandiya"], answer: 0 },
-    { question: "Sadio Mane qaysi Afrika davlatidan?", options: ["Senegal", "Misr", "Kamerun", "Nigeriya"], answer: 0 },
-    { question: "Muhammad Saloh qaysi mamlakat fuqarosi?", options: ["Misr", "Marokash", "Jazoir", "Tunis"], answer: 0 },
-    { question: "Janubiy Koreyalik mashhur hujumchi kim?", options: ["Son Xyon Min", "Park Ji Sung", "Kim Min Chje", "Hvang Hi Chan"], answer: 0 },
-    { question: "2026 yilgi Jahon chempionati qaysi davlatlarda bo'lib o'tadi?", options: ["AQSh, Kanada, Meksika", "Braziliya va Argentina", "Angliya va Fransiya", "Qatar va BAA"], answer: 0 },
-    { question: "Birinchi rasmiy Jahon chempionati qaysi yili o'tkazilgan?", options: ["1930 yil", "1950 yil", "1920 yil", "1940 yil"], answer: 0 },
-    { question: "Futbol bo'yicha Osiyo Kubogi-2023 golibi qaysi jamoa bo'lgan?", options: ["Qatar", "Iordaniya", "Janubiy Koreya", "Yaponiya"], answer: 0 },
-    { question: "Inter Mayami klubi qaysi chempionatda o'ynaydi?", options: ["MLS (AQSh)", "Saudiya Professional ligasi", "Argentina ligasi", "Fransiya Ligasi"], answer: 0 },
-    { question: "Karim Benzema hozirda qaysi chempionatda to'p surmoqda?", options: ["Saudiya Arabistoni", "Ispaniya", "Italiya", "Fransiya"], answer: 0 },
-    { question: "Neimar Junior qaysi klubda porlagan va keyin rekord narxga PSJga o'tgan?", options: ["Barselona", "Real Madrid", "Chelsi", "Manchester Siti"], answer: 0 },
-    { question: "Pep Gvardiola hozirda qaysi klub bosh murabbiyi?", options: ["Manchester Siti", "Liverpul", "Bavariya", "Arsenal"], answer: 0 },
-    { question: "Karlo Anchelotti qaysi mashhur klubni boshqaradi?", options: ["Real Madrid", "Barselona", "Yuventus", "Chelsi"], answer: 0 },
-    { question: "Tyuron yoki Superliga qaysi davlatning ichki futbol chempionati nomi?", options: ["O'zbekiston", "Rossiya", "Braziliya", "Turkiya"], answer: 0 },
-    { question: "Futbol o'yinida maydonda nechta bosh hakam bo'ladi?", options: ["1 ta", "2 ta", "3 ta", "4 ta"], answer: 0 },
-    { question: "VAR tizimi futbolga qachon rasman yordam sifatida kiritilgan?", options: ["2018 yilgi JCh atrofida", "2010 yil", "2006 yil", "2014 yil"], answer: 0 },
-    { question: "Darvoza to'sinining balandligi necha metr?", options: ["2.44 metr", "3 metr", "2 metr", "2.5 metr"], answer: 0 },
-    { question: "Darvoza ustunlari orasidagi masofa (eni) necha metr?", options: ["7.32 metr", "8 metr", "6.5 metr", "7 metr"], answer: 0 },
-    { question: "Futbol to'pining o'rtacha vazni taxminan qancha bo'ladi?", options: ["410 - 450 gramm", "300 - 350 gramm", "500 - 550 gramm", "600 gramm"], answer: 0 },
-    { question: "Toshkentning 'Paxtakor' futbol klubi qachon tashkil etilgan?", options: ["1956 yil", "1970 yil", "1991 yil", "1945 yil"], answer: 0 },
-    { question: "Qaysi futbolchi 'Ibracadabra' laqabi bilan mashhur?", options: ["Zlatan Ibrahimovich", "Kaka", "Ronaldino", "Rune"], answer: 0 },
-    { question: "Andres Inesta 2010 yilgi JCh finalida kimning darvozasiga g'alaba to'pini kiritgan?", options: ["Niderlandiya", "Germaniya", "Braziliya", "Italiya"], answer: 0 },
-    { question: "Iker Kasilyas qaysi terma jamoaning afsonaviy darvozaboni bo'lgan?", options: ["Ispaniya", "Italiya", "Germaniya", "Fransiya"], answer: 0 },
-    { question: "Frans Bekkenbauer qaysi davlat futbol afsonasi?", options: ["Germaniya", "Angliya", "Braziliya", "Argentina"], answer: 0 },
-    { question: "Yoxan Kroyff qaysi mamlakat futbol maktabining asosiy namoyandasi?", options: ["Niderlandiya", "Ispaniya", "Italiya", "Portugaliya"], answer: 0 },
-    { question: "Arsenal klubining afsonaviy 'mag'lubiyatsiz' mavsumi qaysi yilga to'g'ri keladi?", options: ["2003/2004", "2008/2009", "1998/1999", "2011/2012"], answer: 0 },
-    { question: "Ser Aleks Fergyuson qaysi klubda 26 yil bosh murabbiy bo'lgan?", options: ["Manchester Yunayted", "Arsenal", "Liverpul", "Chelsi"], answer: 0 },
-    { question: "Klublar o'rtasidagi Jahon chempionatida eng ko'p g'olib chiqqan jamoa?", options: ["Real Madrid", "Barselona", "Bavariya", "Milan"], answer: 0 },
-    { question: "Janluiji Buffon qaysi terma jamoa sharafini himoya qilgan?", options: ["Italiya", "Braziliya", "Ispaniya", "Germaniya"], answer: 0 },
-    { question: "Futbol tarixida eng ko'p rasmiy gol urgan futbolchi kim?", options: ["Krishtianu Ronaldu", "Pele", "Lionel Messi", "Yosef Bitsan"], answer: 0 },
-    { question: "Garet Beyl qaysi davlat futbolchisi edi?", options: ["Uels", "Angliya", "Shotlandiya", "Irlandiya"], answer: 0 },
-    { question: "Eden Azar qaysi klubda o'ynab o'z faoliyatining cho'qqisiga chiqqan?", options: ["Chelsi", "Real Madrid", "Lill", "Arsenal"], answer: 0 },
-    { question: "Toni Kroos qaysi klub safida Chempionlar Ligasini ko'p marta yutib, faoliyatini yakunladi?", options: ["Real Madrid", "Bavariya", "Bayer", "Borussiya"], answer: 0 },
-    { question: "Luka Modrich uzoq yillar davomida qaysi klub sharafini himoya qilib kelmoqda?", options: ["Real Madrid", "Tottenxem", "Dinamo Zagreb", "Barselona"], answer: 0 },
-    { question: "Luis Suares o'zining hujumdagi o'yinlari bilan bir qatorda yana nima bilan nom qozongan?", options: ["Raqiblarini tishlab olishi bilan", "Doimiy qizil olishi bilan", "Tez yugurishi bilan", "Bo'yi pastligi bilan"], answer: 0 },
-    { question: "Mario Balotelli qaysi terma jamoada o'ynagan?", options: ["Italiya", "Angliya", "Fransiya", "Ispaniya"], answer: 0 },
-    { question: "Maksim Shatskix Chempionlar Ligasida nechta gol urib rekord o'rnatgan o'zbekistonlik?", options: ["11 ta gol", "5 ta gol", "20 ta gol", "2 ta gol"], answer: 0 },
-    { question: "Abduqodir Husanov qaysi Yevropa chempionatida o'ynaydi (Fransiya Ligasida)?", options: ["Lans (Ligue 1)", "Manchester Siti", "Real Madrid", "Bavariya"], answer: 0 },
-    { question: "O'zbekiston terma jamoasi tarixida ilk bor Olimpiada o'yinlariga qaysi yili yo'llanma oldi?", options: ["2024 yil (Parij)", "2020 yil", "2016 yil", "2012 yil"], answer: 0 },
-    { question: "Futbolda hakam maydonda sariq kartochka ko'rsatsa, bu nimani anglatadi?", options: ["Ogohlantirish", "Maydondan haydash", "O'yinni to'xtatish", "Jarima to'pi"], answer: 0 },
-    { question: "Ikkinchi marta sariq kartochka olgan o'yinchiga nima beriladi?", options: ["Qizil kartochka va chetlatish", "Jarima puli", "Ogohlantirish", "Hech narsa"], answer: 0 },
-    { question: "O'yinda asosiy vaqt durang tugasa, g'olibni aniqlash uchun nima belgilanadi?", options: ["Ekstra-taymlar va penaltilar seriyasi", "Ikkinchi o'yin", "Tangacha tashlash", "Durang yoziladi"], answer: 0 },
-    { question: "Har bir jamoada maydonda nechta zaxira o'yinchisi bo'lishi mumkin (hozirgi qoidalarga ko'ra)?", options: ["5 tadan ko'p o'zgarish ruxsat etiladi", "Faqat 3 ta", "Faqat 2 ta", "Cheklanmagan"], answer: 0 },
-    { question: "Hakam vaqtni cho'zish holatlari uchun asosiy vaqt oxiriga qanday vaqt qo'shib beradi?", options: ["Kompensatsiya qilingan (kompensatsion) vaqt", "Ekstra vaqt", "Taym-aut", "O'yin vaqti"], answer: 0 },
-    { question: "Futbol to'piga oyoqdan tashqari faqat kim qo'l bilan tegishi mumkin?", options: ["Darvozabon (jarima maydonchasi ichida)", "Kapitan", "Murabbiy", "Hamma"], answer: 0 },
-    { question: "Darvozabon o'z jarima maydonchasi tashqarisida to'pga qo'l bilan tegsa nima bo'ladi?", options: ["Qizil yoki sariq kartochka va jarima to'pi", "Penalti", "Hech narsa", "Aut"], answer: 0 },
-    { question: "Futbolda 'Xet-trik' qilgan o'yinchi to'pni nima qiladi?", options: ["O'ziga esdalik uchun olib ketadi", "Hakamga beradi", "Stadionga sotib yuboradi", "Maydonda qoldiradi"], answer: 0 },
-    { question: "Yevropada yilning eng yaxshi yosh futbolchisiga beriladigan mukofot qanday nomlanadi?", options: ["Golden Boy", "Golden Ball", "Silver Boot", "Best Young Player"], answer: 0 },
-    { question: "Eng chiroyli gol muallifiga beriladigan maxsus FIFA mukofoti qanday ataladi?", options: ["Pushkash mukofoti", "Maradona mukofoti", "Pele mukofoti", "Yashin mukofoti"], answer: 0 },
-    { question: "Eng yaxshi darvozabonga beriladigan mukofot qanday nomlanadi?", options: ["Yashin mukofoti", "Buffon mukofoti", "Kasilyas mukofoti", "Golden Glove"], answer: 0 },
-    { question: "Evropa Chempionlar Ligasining gimmcini kim bastalagan?", options: ["Toni Britten", "Betxoven", "Motsart", "Xans Zimmer"], answer: 0 },
-    { question: "Futbol vatani qaysi davlat deb hisoblanadi?", options: ["Angliya", "Braziliya", "Italiya", "Germaniya"], answer: 0 },
-    { question: "Dunyodagi eng birinchi rasmiy futbol klubi qaysi?", options: ["Sheffild F.C.", "Real Madrid", "Manchester Yunayted", "Milan"], answer: 0 },
-    { question: "Futbol bo'yicha ilk jahon chempionati qaysi davlatda bo'lib o'tgan?", options: ["Urugvay", "Braziliya", "Italiya", "Fransiya"], answer: 0 },
-    { question: "1950 yilgi JCh finalida Marakana stadionida Braziliyani yutib, chemp bo'lgan kutilmagan davlat?", options: ["Urugvay", "Argentina", "Germaniya", "Shvetsiya"], answer: 0 },
-    { question: "Futbol tarixidagi eng tezkor gol nechanchi soniyada urilgan?", options: ["2-3 soniyada", "10 soniyada", "30 soniyada", "1 daqiqada"], answer: 0 },
-    { question: "Hozirgi kunda dunyodagi eng qimmat o'yinchilardan biri, Real Madrid hujumchisi (fransiyalik)?", options: ["Kilian Mbappe", "Vinisius Junior", "Jud Bellingem", "Erling Holand"], answer: 0 }
+  // EASY — Oson
+  {
+    question: "Futbol tarixida eng ko‘p Jahon chempionligini qaysi terma jamoa qo‘lga kiritgan?",
+    options: ["Germaniya", "Argentina", "Braziliya", "Italiya"],
+    answer: 2,
+    category: "Jahon chempionati",
+    difficulty: "easy"
+  },
+  {
+    question: "Lionel Messi qaysi davlat terma jamoasida o‘ynaydi?",
+    options: ["Ispaniya", "Argentina", "Braziliya", "Portugaliya"],
+    answer: 1,
+    category: "Futbolchilar",
+    difficulty: "easy"
+  },
+  {
+    question: "Futbol jamoasida maydonda nechta o‘yinchi bo‘ladi?",
+    options: ["9", "10", "11", "12"],
+    answer: 2,
+    category: "Futbol qoidalari",
+    difficulty: "easy"
+  },
+  {
+    question: "Cristiano Ronaldo qaysi davlatlik futbolchi?",
+    options: ["Portugaliya", "Ispaniya", "Fransiya", "Braziliya"],
+    answer: 0,
+    category: "Futbolchilar",
+    difficulty: "easy"
+  },
+  {
+    question: "Futbol maydonida darvozabonning asosiy vazifasi nima?",
+    options: ["Gol urish", "To‘pni qaytarish", "Hakamlik qilish", "Pas berish"],
+    answer: 1,
+    category: "Futbol qoidalari",
+    difficulty: "easy"
+  },
+  {
+    question: "2022-yilgi Jahon chempionatida qaysi davlat g‘olib bo‘lgan?",
+    options: ["Fransiya", "Braziliya", "Argentina", "Xorvatiya"],
+    answer: 2,
+    category: "Jahon chempionati",
+    difficulty: "easy"
+  },
+  {
+    question: "UEFA Champions League qaysi qit'a klublari o‘rtasida o‘tkaziladi?",
+    options: ["Osiyo", "Yevropa", "Afrika", "Janubiy Amerika"],
+    answer: 1,
+    category: "Musobaqalar",
+    difficulty: "easy"
+  },
+  {
+    question: "Futbolda qizil kartochka nimani anglatadi?",
+    options: ["Ogohlantirish", "O‘yinni to‘xtatish", "Maydondan chetlatish", "Gol"],
+    answer: 2,
+    category: "Futbol qoidalari",
+    difficulty: "easy"
+  },
+  {
+    question: "Real Madrid qaysi davlat klubi?",
+    options: ["Italiya", "Angliya", "Ispaniya", "Germaniya"],
+    answer: 2,
+    category: "Klublar",
+    difficulty: "easy"
+  },
+  {
+    question: "Futbolda penalti nuqtasi darvozadan necha metr uzoqlikda?",
+    options: ["9 metr", "11 metr", "12 metr", "15 metr"],
+    answer: 1,
+    category: "Futbol qoidalari",
+    difficulty: "easy"
+  },
+
+  // MEDIUM — O‘rtacha
+  {
+    question: "Zinedine Zidane 2006-yilgi Jahon chempionati finalida kimga bosh bilan zarba bergan?",
+    options: ["Fabio Cannavaro", "Marco Materazzi", "Gennaro Gattuso", "Luca Toni"],
+    answer: 1,
+    category: "Futbol tarixi",
+    difficulty: "medium"
+  },
+  {
+    question: "Manchester United tarixida 7-raqam bilan mashhur bo‘lgan futbolchilardan biri kim?",
+    options: ["David Beckham", "Sergio Ramos", "Xavi", "Andrea Pirlo"],
+    answer: 0,
+    category: "Klublar",
+    difficulty: "medium"
+  },
+  {
+    question: "2018-yilgi Jahon chempionati qaysi davlatda o‘tkazilgan?",
+    options: ["Qatar", "Braziliya", "Rossiya", "Fransiya"],
+    answer: 2,
+    category: "Jahon chempionati",
+    difficulty: "medium"
+  },
+  {
+    question: "Barcelona klubining uy stadioni qanday ataladi?",
+    options: ["Santiago Bernabéu", "Camp Nou", "Anfield", "San Siro"],
+    answer: 1,
+    category: "Stadionlar",
+    difficulty: "medium"
+  },
+  {
+    question: "Mohamed Salah qaysi davlat vakili?",
+    options: ["Marokash", "Misr", "Senegal", "Nigeriya"],
+    answer: 1,
+    category: "Futbolchilar",
+    difficulty: "medium"
+  },
+  {
+    question: "2020-yilgi Yevropa chempionatida qaysi terma jamoa g‘olib bo‘lgan?",
+    options: ["Angliya", "Fransiya", "Italiya", "Ispaniya"],
+    answer: 2,
+    category: "Musobaqalar",
+    difficulty: "medium"
+  },
+  {
+    question: "Braziliya afsonasi Pelé nechta Jahon chempionatida g‘olib bo‘lgan?",
+    options: ["2", "3", "4", "5"],
+    answer: 1,
+    category: "Futbol tarixi",
+    difficulty: "medium"
+  },
+  {
+    question: "Liverpool klubining mashhur stadioni qaysi?",
+    options: ["Old Trafford", "Anfield", "Emirates", "Stamford Bridge"],
+    answer: 1,
+    category: "Stadionlar",
+    difficulty: "medium"
+  },
+  {
+    question: "O‘zbekiston milliy terma jamoasi qaysi konfederatsiyaga a'zo?",
+    options: ["UEFA", "CONMEBOL", "AFC", "CAF"],
+    answer: 2,
+    category: "O‘zbekiston futboli",
+    difficulty: "medium"
+  },
+  {
+    question: "Futbolda xet-trik nimani anglatadi?",
+    options: ["3 ta gol urish", "3 ta sariq kartochka", "3 ta penalti", "3 ta assist"],
+    answer: 0,
+    category: "Futbol qoidalari",
+    difficulty: "medium"
+  },
+
+  // HARD — Qiyin
+  {
+    question: "UEFA Champions League tarixidagi ilk g‘olib qaysi klub?",
+    options: ["Real Madrid", "AC Milan", "Liverpool", "Benfica"],
+    answer: 0,
+    category: "Futbol tarixi",
+    difficulty: "hard"
+  },
+  {
+    question: "2014-yilgi Jahon chempionati finalida Germaniya kimni mag‘lub etgan?",
+    options: ["Braziliya", "Argentina", "Niderlandiya", "Fransiya"],
+    answer: 1,
+    category: "Jahon chempionati",
+    difficulty: "hard"
+  },
+  {
+    question: "Champions League tarixida eng ko‘p g‘olib bo‘lgan klub qaysi?",
+    options: ["Barcelona", "Bayern Munich", "Real Madrid", "Liverpool"],
+    answer: 2,
+    category: "Musobaqalar",
+    difficulty: "hard"
+  },
+  {
+    question: "Andrés Iniesta 2010-yilgi Jahon chempionati finalida qaysi davlatga qarshi gol urgan?",
+    options: ["Germaniya", "Niderlandiya", "Braziliya", "Italiya"],
+    answer: 1,
+    category: "Futbol tarixi",
+    difficulty: "hard"
+  },
+  {
+    question: "2004-yilgi Yevropa chempionatida kutilmagan g‘alabaga erishgan davlat qaysi?",
+    options: ["Gretsiya", "Chexiya", "Portugaliya", "Daniya"],
+    answer: 0,
+    category: "Musobaqalar",
+    difficulty: "hard"
+  },
+  {
+    question: "2010-yilda FIFA yilning eng yaxshi futbolchisi mukofotini kim olgan?",
+    options: ["Wesley Sneijder", "Lionel Messi", "Cristiano Ronaldo", "Xavi"],
+    answer: 1,
+    category: "Futbolchilar",
+    difficulty: "hard"
+  },
+  {
+    question: "Jahon chempionatlari tarixida eng ko‘p gol urgan futbolchi kim?",
+    options: ["Ronaldo Nazário", "Pelé", "Miroslav Klose", "Gerd Müller"],
+    answer: 2,
+    category: "Futbol statistikasi",
+    difficulty: "hard"
+  },
+  {
+    question: "AC Milan klubining stadioni qaysi nom bilan ham tanilgan?",
+    options: ["San Siro", "Anfield", "Maracanã", "Wembley"],
+    answer: 0,
+    category: "Stadionlar",
+    difficulty: "hard"
+  },
+  {
+    question: "2023-yilda bo‘lib o‘tgan Osiyo kubogida qaysi davlat chempion bo‘lgan?",
+    options: ["Yaponiya", "Janubiy Koreya", "Qatar", "Iordaniya"],
+    answer: 2,
+    category: "Osiyo futboli",
+    difficulty: "hard"
+  },
+  {
+    question: "2016-yilgi Yevropa chempionati finalida Portugaliya kimni mag‘lub etgan?",
+    options: ["Germaniya", "Fransiya", "Ispaniya", "Italiya"],
+    answer: 1,
+    category: "Musobaqalar",
+    difficulty: "hard"
+  }
 ];
