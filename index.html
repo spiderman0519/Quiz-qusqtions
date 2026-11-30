@@ -2,315 +2,65 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Futbol Viktorinasi</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Telegram Web App SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--tg-theme-bg-color, #0f172a);
-            color: var(--tg-theme-text-color, #f8fafc);
-            margin: 0; padding: 20px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            min-height: 90vh; text-align: center; user-select: none;
-        }
-        .card {
-            background-color: var(--tg-theme-secondary-bg-color, #1e293b);
-            border-radius: 20px; padding: 25px; width: 100%; max-width: 360px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
-        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; font-size: 14px; color: #94a3b8; }
-        .timer { color: #f43f5e; }
-        .question { font-size: 17px; font-weight: 600; margin-bottom: 20px; min-height: 70px; display: flex; align-items: center; justify-content: center; }
-        .options { display: flex; flex-direction: column; gap: 10px; }
-        button {
-            background-color: #334155; color: #f8fafc; border: none; padding: 14px 15px;
-            font-size: 15px; font-weight: 600; border-radius: 12px; cursor: pointer; text-align: left;
-            transition: 0.2s;
-        }
-        button:active { transform: scale(0.98); }
-        .main-btn { background: linear-gradient(135deg, #3b82f6, #1d4ed8); text-align: center; margin-top: 15px; width: 100%; }
-        .admin-btn { background: linear-gradient(135deg, #10b981, #059669); text-align: center; margin-top: 10px; width: 100%; display: none; }
-        .correct { background-color: #10b981 !important; color: white; }
-        .wrong { background-color: #ef4444 !important; color: white; }
-        .hidden { display: none; }
-        h1 { font-size: 22px; color: #38bdf8; margin-bottom: 10px; }
-    </style>
 </head>
 <body>
-
-    <!-- Menyu -->
-    <div id="menu-screen" class="card">
-        <h1>⚽ Futbol Viktorinasi</h1>
-        <p style="opacity: 0.8; font-size: 14px; margin-bottom: 20px;">100 ta sara savollar bazasi!</p>
-        <button class="main-btn" onclick="startQuiz()">O'yinni Boshlash 🚀</button>
-        <button id="admin-btn" class="admin-btn" onclick="showAdminPanel()">📊 Statistika (Admin)</button>
-    </div>
-
-    <!-- Admin Panel -->
-    <div id="admin-screen" class="card hidden">
-        <h1>🛠 Admin Panel</h1>
-        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 15px;">Botdan foydalanganlar:</p>
-        <div id="stats-content" style="background: #0f172a; padding: 12px; border-radius: 10px; font-size: 14px; text-align: left; margin-bottom: 15px; max-height: 150px; overflow-y: auto;">
-            Yuklanmoqda...
+    <div class="container">
+        <!-- Boshlanish oynasi -->
+        <div id="start-screen" class="screen active">
+            <h1>⚽ Futbol Viktorinasi</h1>
+            <p>Bilimingizni sinovdan o'tkazing!</p>
+            <button id="start-btn" class="btn">O'yinni Boshlash</button>
+            <button id="admin-btn" class="btn admin-hidden" style="display: none;" onclick="openAdminPanel()">📊 Admin Statistika</button>
         </div>
-        <button class="main-btn" onclick="showMenu()">🔙 Orqaga</button>
-    </div>
 
-    <!-- Savollar -->
-    <div id="quiz-screen" class="card hidden">
-        <div class="stats">
-            <span>Savol: <span id="q-num">1</span>/<span id="q-total">15</span></span>
-            <span class="timer">⏳ <span id="time-left">15</span>s</span>
-            <span>Ball: <span id="score">0</span></span>
+        <!-- Savollar oynasi -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <span id="question-count">Savol: 1/100</span>
+                <span id="score">Ball: 0</span>
+            </div>
+            <div id="question-container">
+                <h2 id="question-text">Savol matni bu yerda bo'ladi</h2>
+                <div id="options-container" class="options"></div>
+            </div>
         </div>
-        <div id="question-text" class="question">Yuklanmoqda...</div>
-        <div id="options-box" class="options"></div>
+
+        <!-- Natija oynasi -->
+        <div id="result-screen" class="screen">
+            <h2>O'yin yakunlandi! 🎉</h2>
+            <p id="final-score">Sizning natijangiz: 0</p>
+            <button onclick="restartGame()" class="btn">Qaytadan O'ynash</button>
+        </div>
+
+        <!-- Admin Panel Oynasi -->
+        <div id="admin-screen" class="screen">
+            <h2>📊 Admin Statistika Paneli</h2>
+            <p>Google Jadvaldan olingan ishtirokchilar:</p>
+            <div class="table-container">
+                <table id="stats-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ism</th>
+                            <th>Username</th>
+                            <th>Vaqt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stats-tbody">
+                        <tr><td colspan="4">Yuklanmoqda...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button onclick="closeAdminPanel()" class="btn">Ortga Qaytish</button>
+        </div>
     </div>
 
-    <!-- Natija -->
-    <div id="result-screen" class="card hidden">
-        <h1>🏆 O'yin Tugadi!</h1>
-        <p id="result-text" style="font-size: 18px; font-weight: bold; margin: 15px 0;"></p>
-        <button class="main-btn" onclick="startQuiz()">Qaytadan O'ynash 🔄</button>
-        <button class="main-btn" style="background:#475569;" onclick="showMenu()">Asosiy Menyu 🏠</button>
-    </div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        try { tg.expand(); } catch (e) {}
-
-        // Sening ID raqaming kiritildi:
-        const ADMIN_ID = 8268887281; 
-
-        function registerVisit() {
-            try {
-                const user = tg.initDataUnsafe?.user;
-                let visitors = JSON.parse(localStorage.getItem('quiz_visitors') || '[]');
-                if (user && user.id) {
-                    if (user.id === ADMIN_ID) {
-                        document.getElementById('admin-btn').style.display = 'block';
-                    }
-                    const userInfo = {
-                        id: user.id,
-                        name: (user.first_name || '') + ' ' + (user.last_name || ''),
-                        username: user.username ? '@' + user.username : 'username yo\'q',
-                        time: new Date().toLocaleTimeString()
-                    };
-                    visitors = visitors.filter(v => v.id !== user.id);
-                    visitors.unshift(userInfo);
-                    localStorage.setItem('quiz_visitors', JSON.stringify(visitors));
-                }
-            } catch (e) {}
-        }
-
-        function showAdminPanel() {
-            document.getElementById('menu-screen').classList.add('hidden');
-            document.getElementById('admin-screen').classList.remove('hidden');
-            const visitors = JSON.parse(localStorage.getItem('quiz_visitors') || '[]');
-            const statsBox = document.getElementById('stats-content');
-            if (visitors.length === 0) {
-                statsBox.innerHTML = "Hali hech kim kirmadi.";
-            } else {
-                let html = `<b>Jami:</b> ${visitors.length} ta<br><hr style="border-color:#334155; margin:5px 0;">`;
-                visitors.forEach((v, index) => {
-                    html += `${index + 1}. <b>${v.name}</b> (${v.username})<br><span style="font-size:11px; color:#94a3b8;">${v.time}</span><br>`;
-                });
-                statsBox.innerHTML = html;
-            }
-        }
-
-        function showMenu() {
-            clearInterval(timer);
-            document.getElementById('result-screen').classList.add('hidden');
-            document.getElementById('quiz-screen').classList.add('hidden');
-            document.getElementById('admin-screen').classList.add('hidden');
-            document.getElementById('menu-screen').classList.remove('hidden');
-        }
-
-        const questionsDatabase = [
-            { q: "Futbol maydonida bir jamoadan nechta o'yinchi harakat qiladi?", options: ["9 nafar", "10 nafar", "11 nafar", "12 nafar"], answer: 2 },
-            { q: "Standart futbol uchrashuvi necha daqiqa davom etadi?", options: ["80 daqiqa", "90 daqiqa", "100 daqiqa", "120 daqiqa"], answer: 1 },
-            { q: "Pley-off o'yinlarida qo'shimcha taymlar jami necha daqiqadan iborat?", options: ["15 daqiqa", "20 daqiqa", "30 daqiqa", "40 daqiqa"], answer: 2 },
-            { q: "VAR qisqartmasi nimani anglatadi?", options: ["Video Assistant Referee", "Virtual Action Rule", "Video Arena Referee", "Visual Auto Review"], answer: 0 },
-            { q: "Bir o'yinchining bitta uchrashuvda 3 ta gol urishi nima deb ataladi?", options: ["Poker", "Xet-trik", "Penta-trik", "Breyk"], answer: 1 },
-            { q: "Penalti nuqtasi darvoza chizig'idan necha metr uzoqlikda joylashgan?", options: ["9 metr", "10 metr", "11 metr", "12 metr"], answer: 2 },
-            { q: "Standart futbol darvozasining eni va balandligi qancha?", options: ["7,32 m va 2,44 m", "8 m va 2,5 m", "7 m va 2 m", "7,5 m va 2,3 m"], answer: 0 },
-            { q: "Sariq va qizil kartochkalar futbolga qaysi jahon chempionatida joriy etilgan?", options: ["1962-yil", "1970-yil", "1974-yil", "1982-yil"], answer: 1 },
-            { q: "Birinchi FIFA Jahon chempionati qachon va qayerda o'tkazilgan?", options: ["1930-yilda Urugvayda", "1934-yilda Italiyada", "1950-yilda Braziliyada", "1938-yilda Fransiyada"], answer: 0 },
-            { q: "Erkaklar o'rtasidagi Jahon chempionatida eng ko'p g'olib bo'lgan terma jamoa qaysi?", options: ["Germaniya", "Argentina", "Italiya", "Braziliya (5 marta)"], answer: 3 },
-            { q: "Jahon chempionatlari tarixida eng ko'p gol urgan futbolchi kim?", options: ["Pele", "Miroslav Kloze", "Ronaldo", "Lionel Messi"], answer: 1 },
-            { q: "1986-yilgi Jahon chempionatida 'Xudoning qo'li' golini kim urgan?", options: ["Pele", "Diyego Maradona", "Zinedin Zidan", "Ronaldo"], answer: 1 },
-            { q: "UEFA Chempionlar Ligasida eng ko'p g'olib bo'lgan klub qaysi?", options: ["Milan", "Bavariya", "Real Madrid", "Barselona"], answer: 2 },
-            { q: "Chempionlar Ligasi tarixidagi eng yaxshi to'purar kim?", options: ["Lionel Messi", "Krishtianu Ronaldu", "Robert Levandovski", "Karim Benzema"], answer: 1 },
-            { q: "Angliya Premyer-ligasi tarixidagi eng yaxshi to'purar kim?", options: ["Tyerri Anri", "Wayne Rooney", "Alan Shirer", "Harry Kane"], answer: 2 },
-            { q: "Real Madrid klubining uy stadioni qanday nomlanadi?", options: ["Kamp Nou", "Santyago Bernabeu", "Metropolitano", "Mestalya"], answer: 1 },
-            { q: "Barselona klubining mashhur shiori nima?", options: ["Hala Madrid", "Més que un club", "Mia san Mia", "You'll Never Walk Alone"], answer: 1 },
-            { q: "Italiya A Seriyasida ketma-ket 9 marta chempion bo'lgan klub qaysi?", options: ["Milan", "Inter", "Yuventus", "Napoli"], answer: 2 },
-            { q: "Germaniya Bundesligasida eng ko'p chempion bo'lgan klub qaysi?", options: ["Borussiya Dortmund", "Bavariya Myunxen", "Bayer Leverkuzen", "RB Leypsig"], answer: 1 },
-            { q: "Oltin to'p (Ballon d'Or) mukofotini eng ko'p qo'lga kiritgan futbolchi kim?", options: ["Krishtianu Ronaldu", "Lionel Messi", "Mishel Platini", "Yoxan Kroyff"], answer: 1 },
-            { q: "2022-yilgi Jahon chempionati qaysi davlatda bo'lib o'tgan?", options: ["Rossiya", "Qatar", "Braziliya", "AQSH"], answer: 1 },
-            { q: "Futbol qiroli deb tan olingan braziliyalik afsona kim?", options: ["Ronaldo", "Ronaldinyo", "Pele", "Neymar"], answer: 2 },
-            { q: "Darvozabonlar orasida 'Oltin to'p'ni qo'lga kiritgan yagona futbolchi kim?", options: ["Janluiji Buffon", "Iker Kasilyas", "Lev Yashin", "Manuel Noyer"], answer: 2 },
-            { q: "O'zbekiston milliy futbol terma jamoasi qaysi yili FIFA va AFCga a'zo bo'lgan?", options: ["1992-yil", "1994-yil", "1996-yil", "1998-yil"], answer: 1 },
-            { q: "Osiyo Kubogida O'zbekiston terma jamoasining eng yaxshi natijasi qanday?", options: ["Chempion", "Finalchi", "4-o'rin (yarim final)", "Guruh bosqichi"], answer: 2 },
-            { q: "Toshkentning 'Paxtakor' klubi qaysi yili tashkil etilgan?", options: ["1956-yil", "1960-yil", "1970-yil", "1980-yil"], answer: 0 },
-            { q: "Futbol bo'yicha O'zbekiston Superligasida eng ko'p chempion bo'lgan klub qaysi?", options: ["Paxtakor", "Bunyodkor", "Nasaf", "Neftchi"], answer: 0 },
-            { q: "Yevropa Chempionlar Ligasida gol urgan ilk o'zbekistonlik futbolchi kim?", options: ["Maksim Shatskix", "Eldor Shomurodov", "Abduqodir Husanov", "Temurxo'ja Abduxoliqov"], answer: 0 },
-            { q: "Fransiya Liga 1 da o'ynagan ilk o'zbekistonlik futbolchi kim?", options: ["Abduqodir Husanov", "Eldor Shomurodov", "Ibrohimhalil Yo'ldoshev", "Jasur Yaxshiboyev"], answer: 0 },
-            { q: "Italiya A Seriyasida to'p surgan o'zbekistonlik hujumchi kim?", options: ["Eldor Shomurodov", "Igor Sergeyev", "Sanjar Rashidov", "Jaloliddin Masharipov"], answer: 0 },
-            { q: "Bitta o'yinda 4 ta gol urish futbolda nima deb ataladi?", options: ["Xet-trik", "Poker", "Penta-trik", "Dubl"], answer: 1 },
-            { q: "Bitta o'yinda 5 ta gol urish nima deb nomlanadi?", options: ["Poker", "Geksa-trik", "Penta-trik", "Super-trik"], answer: 2 },
-            { q: "Qaysi holatda o'yindan tashqari holat (ofsayd) qayd etilmaydi?", options: ["Jarima zarbasidan", "Burchak zarbasidan", "Erkin zarbadan", "Barcha javoblar noto'g'ri"], answer: 1 },
-            { q: "Darvozabon to'pni qo'lida ko'pi bilan necha soniya ushlab turishi mumkin?", options: ["4 soniya", "6 soniya", "8 soniya", "10 soniya"], answer: 1 },
-            { q: "Burchak bayroqchasining minimal balandligi necha metr bo'lishi kerak?", options: ["1 metr", "1,2 metr", "1,5 metr", "2 metr"], answer: 2 },
-            { q: "1998-yilgi Jahon chempionati finalida Fransiya qaysi jamoani mag'lub etgan?", options: ["Italiya", "Braziliya", "Germaniya", "Xorvatiya"], answer: 1 },
-            { q: "2002-yilgi Jahon chempionati qaysi ikki davlatda bo'lib o'tgan?", options: ["AQSH va Meksika", "Janubiy Koreya va Yaponiya", "Belgiya va Gollandiya", "Avstriya va Shveytsariya"], answer: 1 },
-            { q: "2010-yilgi Jahon chempionati finalida g'alaba golini kim urgan?", options: ["David Vilya", "Fernando Torres", "Andres Inyesta", "Xavi"], answer: 2 },
-            { q: "2014-yilgi Jahon chempionati yarim finalida Germaniya Braziliyani necha hisobida yenggan?", options: ["5:0", "6:1", "7:1", "8:2"], answer: 2 },
-            { q: "2018-yilgi Jahon chempionatida 'Eng yaxshi yosh o'yinchi' mukofotini kim olgan?", options: ["Kilian Mbappe", "Usmon Dembele", "Markus Reshford", "Trent Aleksander-Arnold"], answer: 0 },
-            { q: "2022-yilgi Jahon chempionati finalida xet-trik qayd etgan futbolchi kim?", options: ["Lionel Messi", "Kilian Mbappe", "Anxel Di Mariya", "Xulian Alvares"], answer: 1 },
-            { q: "Jahon chempionati tarixida eng yosh gol urgan futbolchi kim?", options: ["Kilian Mbappe", "Pele", "Maykl Ouen", "Gavi"], answer: 1 },
-            { q: "Jahon chempionatlari tarixida eng ko'p o'yin o'tkazgan futbolchi kim?", options: ["Lotar Matteus", "Miroslav Kloze", "Lionel Messi", "Paolo Maldini"], answer: 2 },
-            { q: "Qaysi davlat 3 marta ketma-ket yirik turnir (Yevro-2008, JCH-2010, Yevro-2012) g'olibi bo'lgan?", options: ["Germaniya", "Fransiya", "Ispaniya", "Italiya"], answer: 2 },
-            { q: "Yevropa chempionatlari tarixida eng ko'p gol urgan futbolchi kim?", options: ["Mishel Platini", "Krishtianu Ronaldu", "Antuan Grizmann", "Alan Shirer"], answer: 1 },
-            { q: "2004-yilgi Yevropa chempionatida kutilmaganda g'olib bo'lgan terma jamoa qaysi?", options: ["Daniya", "Gretsiya", "Chexiya", "Portugaliya"], answer: 1 },
-            { q: "2016-yilgi Yevropa chempionati finalida Portugaliyaga g'alaba keltirgan gol muallifi kim?", options: ["Krishtianu Ronaldu", "Nani", "Eder", "Rikardu Kuarejma"], answer: 2 },
-            { q: "2024-yilgi Yevropa chempionati (Yevro-2024) qaysi davlatda o'tkazildi?", options: ["Fransiya", "Angliya", "Germaniya", "Ispaniya"], answer: 2 },
-            { q: "Yevro-2024 finalida Ispaniya qaysi terma jamoani 2:1 hisobida mag'lub etdi?", options: ["Fransiya", "Angliya", "Germaniya", "Niderlandiya"], answer: 1 },
-            { q: "Kopa Amerika (Amerika Kubogi) musobaqasida eng ko'p g'olib bo'lgan jamoa qaysi?", options: ["Braziliya", "Urugvay", "Argentina (16 marta)", "Chili"], answer: 2 },
-            { q: "Chempionlar Ligasida ketma-ket 3 marta g'olib bo'lgan yagona murabbiy kim?", options: ["Karlo Anchelotti", "Pep Gvardiola", "Zinedin Zidan", "Aleks Fergyuson"], answer: 2 },
-            { q: "2005-yilgi Chempionlar Ligasi finalida 'Liverpul' qaysi jamoaga qarshi 0:3 dan kambek qilgan?", options: ["Yuventus", "Milan", "Barselona", "Bavariya"], answer: 1 },
-            { q: "1999-yilgi Chempionlar Ligasi finalida 'Manchester Yunayted' qaysi klubni so'nggi daqiqalarda yenggan?", options: ["Real Madrid", "Bavariya", "Yuventus", "Valensiya"], answer: 1 },
-            { q: "Chempionlar Ligasi finalida eng tezkor golni (51-soniyada) kim urgan?", options: ["Paolo Maldini", "Muhammad Saloh", "Krishtianu Ronaldu", "Garet Beyl"], answer: 0 },
-            { q: "Yevropa Ligasi musobaqasida eng ko'p g'olib bo'lgan klub qaysi?", options: ["Atletiko Madrid", "Inter", "Sevilya (7 marta)", "Liverpul"], answer: 2 },
-            { q: "Angliya Premyer-ligasida 2015/16-yilgi mavsumda sensatsion tarzda chempion bo'lgan klub qaysi?", options: ["Vest Xem", "Lester Siti", "Sautgempton", "Tottenxem"], answer: 1 },
-            { q: "2003/04-yilgi mavsumda APLni birorta mag'lubiyatsiz ('Invincibles') yakunlagan klub qaysi?", options: ["Chelsi", "Manchester Yunayted", "Arsenal", "Liverpul"], answer: 2 },
-            { q: "APL tarixida bir mavsumda eng ko'p gol urgan (36 ta gol) futbolchi kim?", options: ["Muhammad Saloh", "Erling Holand", "Alan Shirer", "Tyerri Anri"], answer: 1 },
-            { q: "Manchester Yunayted klubini 26 yil davomida boshqargan afsonaviy murabbiy kim?", options: ["Metti Basbi", "Ser Aleks Fergyuson", "Joze Mourinyo", "Lui van Gal"], answer: 1 },
-            { q: "Liverpul klubining uy stadioni qanday nomlanadi?", options: ["Old Trafford", "Enfild", "Stemford Brij", "Etihad"], answer: 1 },
-            { q: "Arsenal klubining laqabi nima?", options: ["Qizil iblislar", "To'pchilar (Gunners)", "Aristokratlar", "Shaharliklar"], answer: 1 },
-            { q: "Ispaniya La Ligasi tarixidagi eng yaxshi to'purar kim?", options: ["Krishtianu Ronaldu", "Lionel Messi (474 gol)", "Telmo Zarra", "Karim Benzema"], answer: 1 },
-            { q: "Real Madrid va Barselona o'rtasidagi o'yin qanday nomlanadi?", options: ["Derbi Madrilenyo", "El-Klasiko", "Superklasiko", "Der Klassiker"], answer: 1 },
-            { q: "Barselona futbol akademiyasi qanday nomlanadi?", options: ["La Fabrika", "La Masiya", "Klerfonten", "Karrington"], answer: 1 },
-            { q: "Atletiko Madrid klubining bosh murabbiyi sifatida uzoq yillar ishlayotgan mutaxassis kim?", options: ["Unai Emeri", "Diyego Simeone", "Manuel Pellegrini", "Ernesto Valverde"], answer: 1 },
-            { q: "Milan va Inter klublari foydalanadigan mashhur stadion qanday ataladi?", options: ["Olimpiko", "San-Siro (Juzeppe Meazza)", "Allianz Stadium", "Diyego Armando Maradona"], answer: 1 },
-            { q: "Italiya futbolida 'Keksa sinora' (La Vecchia Signora) laqabi qaysi klubga tegishli?", options: ["Milan", "Roma", "Yuventus", "Latsio"], answer: 2 },
-            { q: "Fransiya chempionati (Liga 1) da eng ko'p chempion bo'lgan klub qaysi?", options: ["Marsel", "Lion", "PSJ", "Sent-Etyen"], answer: 2 },
-            { q: "Niderlandiyaning eng nomdor klubi 'Ayaks' qaysi shahar sharafini himoya qiladi?", options: ["Rotterdam", "Eyndxoven", "Amsterdam", "Gaaga"], answer: 2 },
-            { q: "Portugaliyaning 'Benfika' va 'Sporting' klublari qaysi shaharda joylashgan?", options: ["Portu", "Lissabon", "Braga", "Koimbra"], answer: 1 },
-            { q: "Faoliyati davomida rasmiy o'yinlarda 900 dan ortiq gol urgan ilk futbolchi kim?", options: ["Pele", "Lionel Messi", "Krishtianu Ronaldu", "Romario"], answer: 2 },
-            { q: "2012-yilda bir kalendar yilida 91 ta gol urib rekord o'rnatgan futbolchi kim?", options: ["Krishtianu Ronaldu", "Lionel Messi", "Gerd Myuller", "Robert Levandovski"], answer: 1 },
-            { q: "Futbol tarixida eng ko'p gol urgan darvozabon (131 ta gol) kim?", options: ["Xose Luis Chilavert", "Rojerio Seni", "Rene Igita", "Xorxe Kampos"], answer: 1 },
-            { q: "1995-yilda 'Oltin to'p'ni qo'lga kiritgan yagona afrikalik futbolchi kim?", options: ["Dide Drogba", "Samuel Eto'O", "Jorj Vea", "Muhammad Saloh"], answer: 2 },
-            { q: "Jahon futboli tarixida ham futbolchi, ham murabbiy sifatida Jahon chempioni bo'lgan ilk shaxs kim?", options: ["Frans Bekkenbauer", "Mario Zagallo", "Didye Desham", "Zinedin Zidan"], answer: 1 },
-            { q: "Zinedin Zidan 2006-yilgi JCH finalida qaysi italiyalik himoyachiga bosh bilan zarba bergan?", options: ["Fabio Kannavaro", "Marko Materatssi", "Alessandro Nesta", "Janluka Dzambrotta"], answer: 1 },
-            { q: "Braziliyalik 'Fenomen' laqabli hujumchining asl ismi nima?", options: ["Ronaldinyo", "Ronaldo Nazario", "Rivaldo", "Adriano"], answer: 1 },
-            { q: "Devid Bekxem qaysi raqam ostida o'ynashi bilan mashhur bo'lgan?", options: ["10-raqam", "7-raqam", "9-raqam", "11-raqam"], answer: 1 },
-            { q: "Futbol tarixidagi eng qimmat transfer (222 million yevro) qaysi futbolchiga tegishli?", options: ["Kilian Mbappe", "Neymar", "Filipp Koutinyo", "Jud Bellingem"], answer: 1 },
-            { q: "2024-yilgi 'Oltin to'p' (Ballon d'Or) sovrinini qaysi yarim himoyachi qo'lga kiritdi?", options: ["Vinisius Junior", "Rodri", "Jud Bellingem", "Dani Karvaxal"], answer: 1 },
-            { q: "O'zbekiston milliy terma jamoasi safida eng ko'p gol urgan futbolchi kim?", options: ["Maksim Shatskix", "Eldor Shomurodov", "Odil Ahmedov", "Server Jeparov"], answer: 1 },
-            { q: "Osiyoning 2 karra eng yaxshi futbolchisi (2008, 2011) deb topilgan o'zbekistonlik yarim himoyachi kim?", options: ["Mirjalol Qosimov", "Server Jeparov", "Odil Ahmedov", "Ravshan Ermatov"], answer: 1 },
-            { q: "Jahon chempionatlarida eng ko'p o'yin boshqargan (11 ta o'yin) o'zbekistonlik hakam kim?", options: ["Valentin Kovalenko", "Ravshan Ermatov", "Ilgiz Tantashev", "Aziz Asimov"], answer: 1 },
-            { q: "2024-yilda OFK kubogi (AFC Cup) finaliga chiqqan va O'zbekiston chempioni bo'lgan Qarshi klubi qaysi?", options: ["Mash'al", "Nasaf", "Sho'rtan", "Neftchi"], answer: 1 },
-            { q: "O'zbekiston U-23 terma jamoasi tarixda ilk bor qaysi Olimpiada o'yinlariga yo'llanma oldi?", options: ["Tokio-2020", "Parij-2024", "Rio-2016", "London-2012"], answer: 1 },
-            { q: "2023-yilda Toshkentda bo'lib o'tgan U-20 Osiyo Kubogida O'zbekiston terma jamoasi kimga qarshi finalda g'olib bo'ldi?", options: ["Yaponiya", "Janubiy Koreya", "Iroq", "Avstraliya"], answer: 2 },
-            { q: "Abduqodir Husanov 2025-yil boshida Fransiyaning 'Lans' klubidan Angliyaning qaysi gigant klubiga o'tdi?", options: ["Liverpul", "Arsenal", "Manchester Siti", "Chelsi"], answer: 2 },
-            { q: "Abbosbek Fayzullayev qaysi klub safida Rossiya kubogini qo'lga kiritdi va Yilning eng yaxshi yosh futbolchisi bo'ldi?", options: ["Zenit", "SSKA Moskva", "Spartak", "Lokomotiv"], answer: 1 },
-            { q: "Toshkentdagi 'Bunyodkor' klubida bir muddat o'ynagan va murabbiylik qilgan braziliyalik afsona kim?", options: ["Ronaldo", "Rivaldo", "Kaka", "Roberto Karlos"], answer: 1 },
-            { q: "O'zbekiston milliy terma jamoasi 1994-yilda qaysi yirik musobaqada chempion bo'lgan?", options: ["Osiyo Kubogi", "Osiyo O'yinlari (Xirosima)", "Markaziy Osiyo kubogi", "Mustaqillik kubogi"], answer: 1 },
-            { q: "FIFA Puskas mukofoti nima uchun beriladi?", options: ["Eng yaxshi darvozabonga", "Yilning eng chiroyli goli uchun", "Eng halol jamoaga", "Eng yaxshi murabbiyga"], answer: 1 },
-            { q: "Futbol to'pining standart og'irligi qancha bo'lishi kerak?", options: ["300-350 gramm", "410-450 gramm", "500-550 gramm", "600-650 gramm"], answer: 1 },
-            { q: "Qaysi davlat terma jamoasi 'Selesao' (Seleção) deb ataladi?", options: ["Argentina", "Ispaniya", "Braziliya", "Portugaliya"], answer: 2 },
-            { q: "Italiya terma jamoasining mashhur laqabi nima?", options: ["Qizil furiya", "Skuadra Adzurra", "Uch sher", "Mandarinlar"], answer: 1 },
-            { q: "Angliya terma jamoasining ramzi va laqabi nima?", options: ["Uch sher (Three Lions)", "Burgutlar", "Ajdaholar", "Xo'rozlar"], answer: 0 },
-            { q: "Fransiya terma jamoasining ramzi qaysi qush hisoblanadi?", options: ["Burgut", "Xo'roz", "Lochin", "Oqqush"], answer: 1 },
-            { q: "Germaniya terma jamoasi qanday laqab bilan mashhur?", options: ["Bundestim / Die Mannschaft", "Qizil mashina", "Temir gvardiya", "Qora burgutlar"], answer: 0 },
-            { q: "Jahon chempionati kubogi hozirgi ko'rinishda qaysi yildan beri topshirib kelinadi?", options: ["1930-yil", "1954-yil", "1974-yil", "1990-yil"], answer: 2 },
-            { q: "Birinchi bo'lib Jahon chempionati kubogini abadiy saqlash huquqini olgan terma jamoa qaysi?", options: ["Italiya", "Urugvay", "Braziliya (1970-yilda)", "Germaniya"], answer: 2 },
-            { q: "Futbolda 'Panenka' uslubi nimani anglatadi?", options: ["Qaychi uslubidagi zarba", "Penaltini sekin markazdan ko'tarib tepish", "Burchakdan to'g'ridan-to'g'ri gol urish", "Aldab o'tish finti"], answer: 1 }
-        ];
-
-        let activeQuestions = [], currentQ = 0, score = 0, timer, timeLeft = 15, canAnswer = true;
-
-        function startQuiz() {
-            clearInterval(timer);
-            document.getElementById('menu-screen').classList.add('hidden');
-            document.getElementById('result-screen').classList.add('hidden');
-            document.getElementById('admin-screen').classList.add('hidden');
-            document.getElementById('quiz-screen').classList.remove('hidden');
-
-            activeQuestions = [...questionsDatabase].sort(() => Math.random() - 0.5).slice(0, 15);
-            currentQ = 0; score = 0;
-            document.getElementById('q-total').innerText = activeQuestions.length;
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            canAnswer = true; timeLeft = 15;
-            document.getElementById('time-left').innerText = timeLeft;
-            document.getElementById('q-num').innerText = currentQ + 1;
-            document.getElementById('score').innerText = score;
-
-            const qData = activeQuestions[currentQ];
-            document.getElementById('question-text').innerText = qData.q;
-            const optionsBox = document.getElementById('options-box');
-            optionsBox.innerHTML = '';
-
-            qData.options.forEach((opt, index) => {
-                const btn = document.createElement('button');
-                btn.innerText = opt;
-                btn.onclick = () => checkAnswer(index, btn);
-                optionsBox.appendChild(btn);
-            });
-
-            clearInterval(timer);
-            timer = setInterval(() => {
-                timeLeft--;
-                document.getElementById('time-left').innerText = timeLeft;
-                if (timeLeft <= 0) { clearInterval(timer); timeOut(); }
-            }, 1000);
-        }
-
-        function checkAnswer(selectedIndex, btnElement) {
-            if (!canAnswer) return;
-            canAnswer = false; clearInterval(timer);
-            const correctIndex = activeQuestions[currentQ].answer;
-            const allBtns = document.querySelectorAll('#options-box button');
-
-            if (selectedIndex === correctIndex) {
-                btnElement.classList.add('correct');
-                score += 10;
-                document.getElementById('score').innerText = score;
-            } else {
-                btnElement.classList.add('wrong');
-                allBtns[correctIndex].classList.add('correct');
-            }
-            setTimeout(nextQuestion, 1200);
-        }
-
-        function timeOut() {
-            canAnswer = false;
-            const correctIndex = activeQuestions[currentQ].answer;
-            document.querySelectorAll('#options-box button')[correctIndex].classList.add('correct');
-            setTimeout(nextQuestion, 1200);
-        }
-
-        function nextQuestion() {
-            currentQ++;
-            if (currentQ < activeQuestions.length) {
-                loadQuestion();
-            } else {
-                clearInterval(timer);
-                document.getElementById('quiz-screen').classList.add('hidden');
-                document.getElementById('result-screen').classList.remove('hidden');
-                document.getElementById('result-text').innerText = `Siz ${activeQuestions.length * 10} balldan ${score} ball to'pladingiz! 🎉`;
-            }
-        }
-
-        window.onload = function() {
-            registerVisit();
-        };
-    </script>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
