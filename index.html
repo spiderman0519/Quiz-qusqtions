@@ -1,65 +1,256 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Futbol Viktorinasi</title>
+    <meta name="theme-color" content="#101827">
+    <title>Football Quiz Pro</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
+
 <body>
-    <div class="container">
-        <!-- Boshlanish oynasi -->
-        <div id="start-screen" class="screen active">
-            <h1>⚽ Futbol Viktorinasi</h1>
-            <p>Har bir bosqichda 5 tadan savol. Bilimingizni sinang va reytingda 1-o'rinni oling!</p>
-            <button id="start-btn" class="btn">▶️ O'yinni Boshlash</button>
-            <button onclick="openLeaderboard()" class="btn" style="background-color: #f39c12; margin-top: 10px;">🏆 Reyting (Leaderboard)</button>
-        </div>
+<div class="app">
 
-        <!-- Savollar oynasi -->
-        <div id="quiz-screen" class="screen">
-            <div class="quiz-header">
-                <span id="question-count">Savol: 1/5</span>
-                <span id="score">Ball: 0</span>
-            </div>
-            <div id="question-container">
-                <h2 id="question-text">Savol matni</h2>
-                <div id="options-container" class="options"></div>
+    <header class="topbar">
+        <div class="brand">
+            <span>⚽</span>
+            <div>
+                <b>FOOTBALL QUIZ</b>
+                <small>CHALLENGE YOURSELF</small>
             </div>
         </div>
+        <div id="profile-name">Mehmon</div>
+    </header>
 
-        <!-- Natija oynasi -->
-        <div id="result-screen" class="screen">
-            <h2>Bosqich yakunlandi! 🎉</h2>
-            <p id="final-score" style="font-size: 18px; font-weight: bold;">Sizning natijangiz: 0 ball</p>
-            <p id="save-status" style="font-size: 13px; color: #666;">Natija reytingga saqlanmoqda...</p>
-            <button onclick="restartGame()" class="btn">🔄 Yana 5 ta savol</button>
-            <button onclick="openLeaderboard()" class="btn" style="background-color: #f39c12; margin-top: 10px;">🏆 Reytingni ko'rish</button>
-        </div>
+    <!-- BOSH SAHIFA -->
+    <section id="home-screen" class="screen active">
 
-        <!-- Leaderboard (Reyting) Oynasi -->
-        <div id="leaderboard-screen" class="screen">
-            <h2>🏆 Eng Kuchli O'yinchilar</h2>
-            <div class="table-container">
-                <table id="leaderboard-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>O'yinchi</th>
-                            <th>Umumiy Ball</th>
-                        </tr>
-                    </thead>
-                    <tbody id="leaderboard-tbody">
-                        <tr><td colspan="3">Yuklanmoqda...</td></tr>
-                    </tbody>
-                </table>
+        <div class="hero">
+            <div class="eyebrow">🏆 GLOBAL FOOTBALL CHALLENGE</div>
+
+            <h1>Bilimingni<br>
+                <span>maydonga olib chiq!</span>
+            </h1>
+
+            <p>
+                Futbol savollariga javob ber, XP yig‘
+                va global reytingda yuqoriga ko‘taril!
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat">
+                    <strong id="home-xp">0</strong>
+                    <span>Jami XP</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="home-streak">0 🔥</strong>
+                    <span>Streak</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="home-played">0</strong>
+                    <span>O‘yinlar</span>
+                </div>
             </div>
-            <button onclick="closeLeaderboard()" class="btn">⬅️ Bosh sahifaga</button>
         </div>
-    </div>
 
-    <script src="questions.js"></script>
-    <script src="script.js"></script>
+        <div class="section-head">
+            <div>
+                <small>O‘YINNI SOZLASH</small>
+                <h2>Darajani tanla</h2>
+            </div>
+        </div>
+
+        <div class="difficulty-grid">
+
+            <button class="difficulty selected" data-level="easy">
+                <span>🟢</span>
+                <b>Easy</b>
+                <small>20 soniya · 10 XP</small>
+            </button>
+
+            <button class="difficulty" data-level="medium">
+                <span>🟡</span>
+                <b>Medium</b>
+                <small>15 soniya · 20 XP</small>
+            </button>
+
+            <button class="difficulty" data-level="hard">
+                <span>🔴</span>
+                <b>Hard</b>
+                <small>10 soniya · 30 XP</small>
+            </button>
+
+        </div>
+
+        <button id="start-btn" class="primary-btn">
+            O‘yinni boshlash →
+        </button>
+
+        <div class="two-actions">
+            <button id="leaderboard-open" class="secondary-btn">
+                🏆 Global reyting
+            </button>
+
+            <button id="daily-open" class="secondary-btn">
+                🎯 Daily missions
+            </button>
+        </div>
+
+        <div class="tip">
+            💡 Har kuni kirib, topshiriqlarni bajar va streakni uzma.
+        </div>
+
+    </section>
+
+
+    <!-- QUIZ OYNASI -->
+    <section id="quiz-screen" class="screen">
+
+        <div class="quiz-meta">
+            <span id="level-label">EASY</span>
+            <span id="question-count">1 / 10</span>
+            <span>⭐ <b id="round-score">0</b></span>
+        </div>
+
+        <div class="timer-track">
+            <div id="timer-bar"></div>
+        </div>
+
+        <div class="timer-row">
+            <span>VAQT</span>
+            <b id="timer-text">20s</b>
+        </div>
+
+        <div class="question-card">
+
+            <div id="question-category" class="question-category">
+                WORLD CUP
+            </div>
+
+            <h2 id="question-text">
+                Savol yuklanmoqda...
+            </h2>
+
+            <div id="options-container" class="options"></div>
+
+        </div>
+
+        <div class="quiz-footer">
+            <span>
+                🔥 Ketma-ket:
+                <b id="combo-count">0</b>
+            </span>
+
+            <button id="quit-btn">Chiqish</button>
+        </div>
+
+    </section>
+
+
+    <!-- NATIJA OYNASI -->
+    <section id="result-screen" class="screen">
+
+        <div id="result-icon" class="result-icon">🏆</div>
+
+        <div class="eyebrow">ROUND COMPLETED</div>
+
+        <h1 id="result-title">Ajoyib!</h1>
+
+        <p id="final-score">0 XP to‘pladingiz</p>
+
+        <div class="result-stats">
+
+            <div>
+                <b id="correct-count">0/10</b>
+                <span>To‘g‘ri javob</span>
+            </div>
+
+            <div>
+                <b id="accuracy">0%</b>
+                <span>Aniqlik</span>
+            </div>
+
+            <div>
+                <b id="earned-xp">0</b>
+                <span>Olingan XP</span>
+            </div>
+
+        </div>
+
+        <p id="save-status">Natija saqlanmoqda...</p>
+
+        <button id="again-btn" class="primary-btn">
+            Yana o‘ynash →
+        </button>
+
+        <button id="result-board-btn" class="secondary-btn full">
+            🏆 Global reyting
+        </button>
+
+        <button id="home-btn" class="text-btn">
+            Bosh sahifa
+        </button>
+
+    </section>
+
+
+    <!-- GLOBAL REYTING -->
+    <section id="leaderboard-screen" class="screen">
+
+        <div class="section-head">
+            <div>
+                <small>WORLDWIDE PLAYERS</small>
+                <h2>🏆 Global reyting</h2>
+            </div>
+
+            <button id="board-close" class="close-btn">✕</button>
+        </div>
+
+        <p class="muted">
+            Eng ko‘p jami XP to‘plagan o‘yinchilar.
+        </p>
+
+        <div id="leaderboard-list" class="leaderboard-list">
+            <div class="loading">Reyting yuklanmoqda...</div>
+        </div>
+
+    </section>
+
+
+    <!-- DAILY MISSIONS -->
+    <section id="daily-screen" class="screen">
+
+        <div class="section-head">
+            <div>
+                <small>DAILY CHALLENGE</small>
+                <h2>🎯 Kundalik topshiriqlar</h2>
+            </div>
+
+            <button id="daily-close" class="close-btn">✕</button>
+        </div>
+
+        <p class="muted">
+            Topshiriqlarni bajar va qo‘shimcha XP ol!
+        </p>
+
+        <div id="missions-list" class="missions-list"></div>
+
+    </section>
+
+
+    <footer>
+        FOOTBALL QUIZ PRO • MADE FOR FANS
+    </footer>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+
 </body>
 </html>
