@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Futbol Viktorinasi</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Telegram Web App SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -13,50 +12,50 @@
         <!-- Boshlanish oynasi -->
         <div id="start-screen" class="screen active">
             <h1>⚽ Futbol Viktorinasi</h1>
-            <p>Bilimingizni sinovdan o'tkazing!</p>
-            <button id="start-btn" class="btn">O'yinni Boshlash</button>
-            <button id="admin-btn" class="btn admin-hidden" style="display: none;" onclick="openAdminPanel()">📊 Admin Statistika</button>
+            <p>Har bir bosqichda 5 tadan savol. Bilimingizni sinang va reytingda 1-o'rinni oling!</p>
+            <button id="start-btn" class="btn">▶️ O'yinni Boshlash</button>
+            <button onclick="openLeaderboard()" class="btn" style="background-color: #f39c12; margin-top: 10px;">🏆 Reyting (Leaderboard)</button>
         </div>
 
         <!-- Savollar oynasi -->
         <div id="quiz-screen" class="screen">
             <div class="quiz-header">
-                <span id="question-count">Savol: 1/100</span>
+                <span id="question-count">Savol: 1/5</span>
                 <span id="score">Ball: 0</span>
             </div>
             <div id="question-container">
-                <h2 id="question-text">Savol matni bu yerda bo'ladi</h2>
+                <h2 id="question-text">Savol matni</h2>
                 <div id="options-container" class="options"></div>
             </div>
         </div>
 
         <!-- Natija oynasi -->
         <div id="result-screen" class="screen">
-            <h2>O'yin yakunlandi! 🎉</h2>
-            <p id="final-score">Sizning natijangiz: 0</p>
-            <button onclick="restartGame()" class="btn">Qaytadan O'ynash</button>
+            <h2>Bosqich yakunlandi! 🎉</h2>
+            <p id="final-score" style="font-size: 18px; font-weight: bold;">Sizning natijangiz: 0 ball</p>
+            <p id="save-status" style="font-size: 13px; color: #666;">Natija reytingga saqlanmoqda...</p>
+            <button onclick="restartGame()" class="btn">🔄 Yana 5 ta savol</button>
+            <button onclick="openLeaderboard()" class="btn" style="background-color: #f39c12; margin-top: 10px;">🏆 Reytingni ko'rish</button>
         </div>
 
-        <!-- Admin Panel Oynasi -->
-        <div id="admin-screen" class="screen">
-            <h2>📊 Admin Statistika Paneli</h2>
-            <p>Google Jadvaldan olingan ishtirokchilar:</p>
+        <!-- Leaderboard (Reyting) Oynasi -->
+        <div id="leaderboard-screen" class="screen">
+            <h2>🏆 Eng Kuchli O'yinchilar</h2>
             <div class="table-container">
-                <table id="stats-table">
+                <table id="leaderboard-table">
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Ism</th>
-                            <th>Username</th>
-                            <th>Vaqt</th>
+                            <th>#</th>
+                            <th>O'yinchi</th>
+                            <th>Umumiy Ball</th>
                         </tr>
                     </thead>
-                    <tbody id="stats-tbody">
-                        <tr><td colspan="4">Yuklanmoqda...</td></tr>
+                    <tbody id="leaderboard-tbody">
+                        <tr><td colspan="3">Yuklanmoqda...</td></tr>
                     </tbody>
                 </table>
             </div>
-            <button onclick="closeAdminPanel()" class="btn">Ortga Qaytish</button>
+            <button onclick="closeLeaderboard()" class="btn">⬅️ Bosh sahifaga</button>
         </div>
     </div>
 
